@@ -1,0 +1,164 @@
+body{
+  font-family: "Noto Sans Ethiopic", Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #222;
+  margin: 0;
+  line-height: 1.6;
+}
+header{
+  background-color: #1a1a2e;
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+main{
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+article{
+  background-color: white;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem; 
+  border-radius: 8px;
+}
+
+#write-box{
+  background color: white;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+}
+#write-box input,
+#write-box textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#write-box textarea {
+  height: 120px;
+}
+
+#write-box button {
+  background-color: #1a1a2e;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.post-date {
+  display: block;
+  color: #777;
+  margin-bottom: 0.5rem;
+}
+
+.delete-btn {
+  background-color: transparent;
+  color: #b00020;
+  border: 1px solid #b00020;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #b00020;
+  color: white;
+}
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.post-actions button {
+  margin-right: 0;
+}
+
+.like-btn,
+.share-btn {
+  background-color: transparent;
+  border: 1px solid #555;
+  color: #333;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.like-btn.liked {
+  background-color: #e0245e;
+  border-color: #e0245e;
+  color: white;
+}
+
+.comments {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.comments h3 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.comment {
+  background-color: #f4f4f4;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.comment p {
+  margin: 0.2rem 0 0;
+}
+
+.comment-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.comment-form input {
+  flex: 1 1 140px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.comment-form button {
+  background-color: #1a1a2e;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.edit-btn {
+  background-color: transparent;
+  color: #0b3d91;
+  border: 1px solid #0b3d91;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+.edit-btn:hover {
+  background-color: #0b3d91;
+  color: white;
+}
+
+
