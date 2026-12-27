@@ -40,6 +40,7 @@ async function loadPosts() {
 
   posts = data;
   showAllPosts();
+  highlightLinkedPost();
 }
 
 async function sharePost(post) {
@@ -50,7 +51,7 @@ async function sharePost(post) {
       await navigator.share({
         title: post.title,
         text: shareText,
-        url: window.location.href
+        url: postLink(post)
       });
     } catch (error) {
       // the person closed the share menu
@@ -58,12 +59,31 @@ async function sharePost(post) {
     return;
   }
 
-  const fullText = shareText + "\n\n" + window.location.href;
+  const fullText = shareText + "\n\n" + postLink(post);
   try {
     await navigator.clipboard.writeText(fullText);
     alert("Copied! Now paste it anywhere you like.");
   } catch (error) {
     prompt("Copy this text:", fullText);
+  }
+}
+
+let linkHandled = false;
+
+function postLink(post) {
+  return window.location.href.split("#")[0] + "#post-" + post.id;
+}
+
+function highlightLinkedPost() {
+  if (linkHandled) return;
+  const hash = window.location.hash;
+  if (!hash.startsWith("#post-")) return;
+
+  const target = document.getElementById(hash.slice(1));
+  if (target) {
+    linkHandled = true;
+    target.classList.add("linked-post");
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
@@ -186,6 +206,7 @@ function showComments(post, article) {
 
 function showPost(post) {
   const article = document.createElement("article");
+  article.id = "post-" + post.id;
 
   const heading = document.createElement("h2");
   heading.textContent = post.title;
