@@ -27,7 +27,13 @@ async function signUp() {
     options: { data: { username: username } }
   });
 
-  authMessage.textContent = error ? error.message : "Account created!";
+  if (error) {
+    authMessage.textContent = error.message.includes("Database error")
+      ? "That username is taken or invalid (3 to 20 characters). Try another."
+      : error.message;
+  } else {
+    authMessage.textContent = "Account created!";
+  }
 }
 
 async function logIn() {

@@ -253,6 +253,24 @@ function showPost(post) {
     });
     actions.appendChild(msgBtn);
   }
+  if (currentUser && post.user_id !== currentUser.id) {
+    const reportBtn = document.createElement("button");
+    reportBtn.className = "share-btn";
+    reportBtn.textContent = "Report";
+    reportBtn.addEventListener("click", async function () {
+      const reason = prompt("Why are you reporting this post?");
+      if (!reason || reason.trim().length < 3) return;
+
+      const { error } = await db.from("reports").insert({
+        reporter_id: currentUser.id,
+        post_id: post.id,
+        reason: reason.trim()
+      });
+
+      alert(error ? "Could not send report: " + error.message : "Thanks, your report was sent.");
+    });
+    actions.appendChild(reportBtn);
+  }
 
   if (currentUser && post.user_id === currentUser.id) {
     const editBtn = document.createElement("button");
