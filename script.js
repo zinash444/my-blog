@@ -30,7 +30,7 @@ function resetForm() {
 async function loadPosts() {
   const { data, error } = await db
     .from("posts")
-    .select("id, title, body, created_at, user_id, profiles(username), comments(id, body, created_at, user_id, profiles(username)), likes(user_id)")
+       .select("id, title, body, created_at, user_id, profiles!posts_user_id_fkey(username), comments(id, body, created_at, user_id, profiles!comments_user_id_fkey(username)), likes(user_id)")
     .order("created_at", { ascending: false });
 
   if (error) {
