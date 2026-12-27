@@ -82,7 +82,7 @@ async function loadInbox() {
 
     const preview = document.createElement("small");
     preview.textContent =
-      (convo.last.sender_id === me.id ? "You: " : "") + convo.last.body.slice(0, 60);
+      (convo.last.sender_id === me.id ? "↪ " : "") + convo.last.body.slice(0, 60);
     row.appendChild(preview);
 
     row.addEventListener("click", function () {
