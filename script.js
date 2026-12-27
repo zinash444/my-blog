@@ -244,6 +244,16 @@ function showPost(post) {
   });
   actions.appendChild(shareBtn);
 
+  if (currentUser && post.user_id !== currentUser.id) {
+    const msgBtn = document.createElement("button");
+    msgBtn.className = "share-btn";
+    msgBtn.textContent = "Message";
+    msgBtn.addEventListener("click", function () {
+      openChat(post.user_id, authorName(post));
+    });
+    actions.appendChild(msgBtn);
+  }
+
   if (currentUser && post.user_id === currentUser.id) {
     const editBtn = document.createElement("button");
     editBtn.className = "edit-btn";

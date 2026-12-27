@@ -29,6 +29,24 @@
       <p id="auth-message"></p>
     </section>
 
+    <section id="messages-box" hidden>
+      <h2>Messages</h2>
+      <div id="inbox-view">
+        <div id="inbox-list"></div>
+      </div>
+      <div id="chat-view" hidden>
+        <div class="chat-header">
+          <button id="chat-back">← Back</button>
+          <strong id="chat-title"></strong>
+        </div>
+        <div id="chat-log"></div>
+        <div class="chat-form">
+          <input type="text" id="chat-input" placeholder="Write a message..." maxlength="2000">
+          <button id="chat-send">Send</button>
+        </div>
+      </div>
+    </section>
+
     <section id="write-box">
       <h2>Write a post</h2>
       <input type="text" id="post-title" placeholder="Title">
@@ -42,5 +60,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="auth.js"></script>
   <script src="script.js"></script>
+  <script src="messages.js"></script>
 </body>
 </html>
