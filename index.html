@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Blog</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -13,18 +13,34 @@
   </header>
 
   <main>
+    <section id="auth-box">
+      <div id="logged-out">
+        <h2>Join or log in</h2>
+        <input type="text" id="auth-username" placeholder="Username (for sign up)">
+        <input type="email" id="auth-email" placeholder="Email">
+        <input type="password" id="auth-password" placeholder="Password (6+ characters)">
+        <button id="signup-btn">Sign up</button>
+        <button id="login-btn">Log in</button>
+      </div>
+      <div id="logged-in" hidden>
+        <p>Logged in as <strong id="current-user"></strong></p>
+        <button id="logout-btn">Log out</button>
+      </div>
+      <p id="auth-message"></p>
+    </section>
+
     <section id="write-box">
-      <h2>write a post</h2>
+      <h2>Write a post</h2>
       <input type="text" id="post-title" placeholder="Title">
-      <textarea id="post-text" placeholder="write something..."></textarea>
+      <textarea id="post-text" placeholder="Write something..."></textarea>
       <button id="publish-btn">Publish</button>
     </section>
 
     <section id="posts"></section>
-
   </main>
- 
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="auth.js"></script>
   <script src="script.js"></script>
-  
 </body>
 </html>
