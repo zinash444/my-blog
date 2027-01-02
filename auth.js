@@ -21,18 +21,23 @@ async function signUp() {
     return;
   }
 
-  const { error } = await db.auth.signUp({
+  const { data, error } = await db.auth.signUp({
     email: email,
     password: password,
-    options: { data: { username: username } }
+    options: {
+      data: { username: username },
+      emailRedirectTo: "https://zinash444.github.io/my-blog/"
+    }
   });
 
   if (error) {
     authMessage.textContent = error.message.includes("Database error")
       ? "That username is taken or invalid (3 to 20 characters). Try another."
       : error.message;
-  } else {
+  } else if (data.session) {
     authMessage.textContent = "Account created!";
+  } else {
+    authMessage.textContent = "Almost done! Check your email (and spam) and click the confirmation link, then log in.";
   }
 }
 
@@ -45,7 +50,11 @@ async function logIn() {
     password: password
   });
 
-  authMessage.textContent = error ? error.message : "";
+  authMessage.textContent = error 
+    ? (error.message.includes("not confirmed")
+        ? "Please confirm your email first. Check your inbox and spam folder."
+        : error.message)
+    : "";
 }
 
 async function logOut() {
