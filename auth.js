@@ -20,7 +20,10 @@ async function signUp() {
     authMessage.textContent = "Enter a username, an email, and a password of 6+ characters.";
     return;
   }
-
+  if (!document.getElementById("auth-agree").checked) {
+    authMessage.textContent = "Please agree to the rules to sign up.";
+    return;
+  }
   const { data, error } = await db.auth.signUp({
     email: email,
     password: password,

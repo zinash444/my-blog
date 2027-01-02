@@ -18,7 +18,9 @@
         <h2>Join or log in</h2>
         <input type="text" id="auth-username" placeholder="Username (for sign up)">
         <input type="email" id="auth-email" placeholder="Email">
-        <input type="password" id="auth-password" placeholder="Password (6+ characters)">
+        <input type="password" id="auth-password"> placeholder="Password (6+ characters)">
+            
+        <label class="agree"><input type="checkbox" id="auth-agree"> I agree to the <a href="rules.html" target="_blank">rules</a></label>
         <button id="signup-btn">Sign up</button>
         <button id="login-btn">Log in</button>
       </div>
@@ -58,6 +60,10 @@
 
     <section id="posts"></section>
   </main>
+
+<footer>
+<p><a herf="rules.html">Rules and privacy</a></p>
+</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="auth.js"></script>
