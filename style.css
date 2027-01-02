@@ -164,4 +164,38 @@ article{
 .linked-post {
   outline: 3px solid #e0245e;
 }
+#chat-block {
+  margin-left: auto;
+  background-color: transparent;
+  color: #b00020;
+  border: 1px solid #b00020;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
 
+#chat-block:hover {
+  background-color: #b00020;
+  color: white;
+}
+
+#blocked-list h3 {
+  font-size: 1rem;
+  margin: 1.2rem 0 0.5rem;
+}
+
+.blocked-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-top: 1px solid #eee;
+}
+
+.blocked-row button {
+  background-color: transparent;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}

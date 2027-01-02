@@ -7,6 +7,8 @@ const chatLog = document.getElementById("chat-log");
 const chatInput = document.getElementById("chat-input");
 const chatSend = document.getElementById("chat-send");
 const chatBack = document.getElementById("chat-back");
+const chatBlock = document.getElementById("chat-block");
+const blockedList = document.getElementById("blocked-list");
 
 let me = null;
 let chatWith = null;
@@ -155,7 +157,11 @@ async function sendMessage() {
   chatSend.disabled = false;
 
   if (error) {
-    alert("Could not send: " + error.message);
+    alert(
+      error.message.includes("row-level security")
+        ? "You can't send messages to this person."
+        : "Could not send: " + error.message
+    );
     return;
   }
 
@@ -163,11 +169,65 @@ async function sendMessage() {
   loadChat();
 }
 
+async function loadBlocked() {
+  blockedList.innerHTML = "";
+
+  const { data, error } = await db
+    .from("blocks")
+    .select("blocked_id")
+    .order("created_at", { ascending: false });
+
+  if (error || !data || data.length === 0) return;
+
+  const ids = data.map(function (b) {
+    return b.blocked_id;
+  });
+
+  const { data: people } = await db
+    .from("profiles")
+    .select("id, username")
+    .in("id", ids);
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Blocked users";
+  blockedList.appendChild(heading);
+
+  (people || []).forEach(function (p) {
+    const row = document.createElement("div");
+    row.className = "blocked-row";
+
+    const name = document.createElement("span");
+    name.textContent = p.username;
+    row.appendChild(name);
+
+    const unblock = document.createElement("button");
+    unblock.textContent = "Unblock";
+    unblock.addEventListener("click", async function () {
+      const { error: delError } = await db
+        .from("blocks")
+        .delete()
+        .eq("blocker_id", me.id)
+        .eq("blocked_id", p.id);
+
+      if (delError) {
+        alert("Could not unblock: " + delError.message);
+        return;
+      }
+      loadBlocked();
+      loadInbox();
+    });
+    row.appendChild(unblock);
+
+    blockedList.appendChild(row);
+  });
+}
+
 function showInbox() {
   chatWith = null;
   chatView.hidden = true;
   inboxView.hidden = false;
   loadInbox();
+  loadBlocked();
 }
 
 function openChat(userId, username) {
@@ -217,7 +277,26 @@ function startRealtime() {
     )
     .subscribe();
 }
+chatBlock.addEventListener("click", async function () {
+  if (!chatWith) return;
 
+  const ok = confirm(
+    "Block " + chatWith.name + "? You won't see each other's messages. You can unblock them later."
+  );
+  if (!ok) return;
+
+  const { error } = await db.from("blocks").insert({
+    blocker_id: me.id,
+    blocked_id: chatWith.id
+  });
+
+  if (error) {
+    alert("Could not block: " + error.message);
+    return;
+  }
+
+  showInbox();
+});
 chatSend.addEventListener("click", sendMessage);
 chatBack.addEventListener("click", showInbox);
 chatInput.addEventListener("keydown", function (event) {
